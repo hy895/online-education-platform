@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd
+        http://www.springframework.org/schema/tx
+        http://www.springframework.org/schema/tx/spring-tx.xsd">
+
+    <!-- 1. 加载数据库配置文件（jdbc.properties） -->
+    <context:property-placeholder location="classpath:jdbc.properties"/>
+
+    <!-- 2. 配置数据源（Spring内置的DriverManagerDataSource，适合开发环境） -->
+    <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+        <property name="driverClassName" value="${jdbc.driver}"/>
+        <property name="url" value="${jdbc.url}"/>
+        <property name="username" value="${jdbc.username}"/>
+        <property name="password" value="${jdbc.password}"/>
+    </bean>
+
+    <!-- 3. 配置MyBatis的SqlSessionFactory（整合MyBatis与Spring） -->
+    <bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+        <!-- 注入数据源 -->
+        <property name="dataSource" ref="dataSource"/>
+        <!-- 配置MyBatis全局配置文件路径 -->
+        <property name="configLocation" value="classpath:mybatis-config.xml"/>
+        <!-- 配置MyBatis Mapper XML文件路径（扫描resources/mappers下的所有XML） -->
+        <property name="mapperLocations" value="classpath:mappers/*.xml"/>
+        <!-- 配置实体类别名（ -->
+        <property name="typeAliasesPackage" value="com.example.onlineeducationplatform.model"/>
+    </bean>
+
+    <!-- 4. 配置MyBatis Mapper接口扫描（自动生成Mapper实现类，注入Spring容器） -->
+    <bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+        <!-- 指定Mapper接口所在包路径 -->
+        <property name="basePackage" value="com.example.onlineeducationplatform.mapper"/>
+        <!-- 注入SqlSessionFactory -->
+        <property name="sqlSessionFactoryBeanName" value="sqlSessionFactory"/>
+    </bean>
+
+    <!-- 5. 配置Spring事务管理器（基于JDBC的事务管理） -->
+    <bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+        <property name="dataSource" ref="dataSource"/>
+    </bean>
+
+    <!-- 6. 开启事务注解支持（使用@Transactional注解控制事务） -->
+    <tx:annotation-driven transaction-manager="transactionManager"/>
+
+    <!-- 7. 扫描业务逻辑层（Service）组件（@Service注解） -->
+    <context:component-scan base-package="com.example.onlineeducationplatform.service"/>
+</beans>

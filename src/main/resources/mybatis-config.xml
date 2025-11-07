@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <!-- 1. 配置日志（可选，使用STDOUT_LOGGING打印SQL执行日志，便于调试） -->
+    <settings>
+        <setting name="logImpl" value="org.apache.ibatis.logging.stdout.StdOutImpl"/>
+    </settings>
+
+    <!-- 2. 配置实体类别名（可选，已在applicationContext.xml中配置，此处可省略） -->
+    <!-- <typeAliases>
+        <package name="com.example.onlineeducationplatform.model"/>
+    </typeAliases> -->
+</configuration>

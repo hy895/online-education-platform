@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.onlineeducationplatform.mapper.UserMapper">
+    <!-- 去掉 resultType 前的空格 -->
+    <select id="findAll" resultType="com.example.onlineeducationplatform.model.User">
+        select * from users
+    </select>
+    <select id="findById" parameterType="int" resultType="com.example.onlineeducationplatform.model.User">
+        select * from users where id = #{id}
+    </select>
+    <!-- 去掉 parameterType 前的空格 -->
+    <insert id="insert" parameterType="com.example.onlineeducationplatform.model.User">
+        insert into users(username, password, email)
+        values(#{username}, #{password}, #{email})
+    </insert>
+    <update id="update" parameterType="com.example.onlineeducationplatform.model.User">
+        update users set username=#{username}, password=#{password}, email=#{email}
+        where id=#{id}
+    </update>
+    <delete id="delete" parameterType="int">
+        delete from users where id=#{id}
+    </delete>
+</mapper>
